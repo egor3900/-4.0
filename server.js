@@ -108,7 +108,7 @@ async function onMessage(c, text) {
     c.last = {
       t: 's', id: c.id, n: c.nick, m: MODES.has(m.m) ? m.m : 'foot',
       x: num(m.x, 20000), y: num(m.y, 2000), z: num(m.z, 20000), yaw: num(m.yaw, 10), h: num(m.h, 10), sp: num(m.sp, 500),
-      k: KIND.test(String(m.k || '')) ? String(m.k || '') : '', sr: m.sr ? 1 : 0, rd: RD.test(String(m.rd || '')) ? String(m.rd || '').toLowerCase() : ''
+      k: KIND.test(String(m.k || '')) ? String(m.k || '') : '', sr: m.sr ? 1 : 0, w: Math.max(0, Math.min(6, (+m.w) | 0)), rd: RD.test(String(m.rd || '')) ? String(m.rd || '').toLowerCase() : ''
     };
     broadcast(JSON.stringify(c.last), c);
   }
