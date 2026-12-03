@@ -1,0 +1,9 @@
+{
+  "name": "lsm-realtime",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Los Santos Mobile — сервер живого мира (WebSocket), без внешних зависимостей",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}
