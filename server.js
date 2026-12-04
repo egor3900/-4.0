@@ -72,11 +72,13 @@ function broadcast(text, except) {
 async function verify(nick, token) {
   const key = nick.toLowerCase() + '|' + token, now = Date.now();
   if ((okCache.get(key) || 0) > now) return true;
-  if (!API) return false;
+  if (!API) { console.warn('API_URL не задан'); return false; }
   try {
-    const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ a: 'who', nick, token }), signal: AbortSignal.timeout(8000) });
-    const j = await r.json();
+    const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain', 'User-Agent': 'Mozilla/5.0 (compatible; LSM-Realtime/1.0)' },
+      body: JSON.stringify({ a: 'who', nick, token }), signal: AbortSignal.timeout(8000) });
+    const txt = await r.text(); let j = null; try { j = JSON.parse(txt); } catch (e) {}
     if (j && j.ok) { okCache.set(key, now + 600000); if (okCache.size > 2000) okCache.clear(); return true; }
+    console.warn('api.php не подтвердил ключ: HTTP', r.status, txt.slice(0, 150).replace(/\s+/g, ' '));
   } catch (e) { console.warn('api.php недоступен:', e.message); }
   return false;
 }
